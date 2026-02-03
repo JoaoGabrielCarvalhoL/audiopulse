@@ -17,3 +17,10 @@ By containerizing the application, AudioPulse ensures that **all environment dep
 - 🛠 Clean architecture leveraging Spring Boot services, controllers, and domain layers
 - 🔄 Portable and reproducible: works identically in local development, CI pipelines, or production
 - 🔧 Extensible: easily add endpoints for downloading, converting, streaming, or processing audio.
+
+## Setup / Contributing
+
+1. Clone the repository
+2. Build the project with Maven
+3. Build Docker image: `docker build --no-cache -t audiopulse:latest .`
+4. Run Docker container: `docker run -p 8080:8080 audiopulse:latest`

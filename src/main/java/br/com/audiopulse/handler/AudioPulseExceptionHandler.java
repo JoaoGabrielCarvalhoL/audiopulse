@@ -1,10 +1,7 @@
 package br.com.audiopulse.handler;
 
 import br.com.audiopulse.exception.BusinessException;
-import br.com.audiopulse.exception.RateLimitExceededException;
 import br.com.audiopulse.exception.response.ExceptionResponse;
-import io.github.bucket4j.Bucket;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -25,22 +22,6 @@ public class AudioPulseExceptionHandler {
         ExceptionResponse response = new ExceptionResponse("UNPROCESSABLE_ENTITY", exception.getMessage(),
                 HttpStatus.UNPROCESSABLE_ENTITY.value(), LocalDateTime.now());
         return new ResponseEntity<>(response, HttpStatus.UNPROCESSABLE_ENTITY);
-    }
-
-    @ExceptionHandler(RateLimitExceededException.class)
-    public ResponseEntity<ExceptionResponse> handleRateLimitExceededException(RateLimitExceededException exception) {
-        Bucket bucket = exception.getBucket();
-        long remainingTokens = bucket.getAvailableTokens();
-        long resetSeconds = 60;
-
-        HttpHeaders httpHeaders = new HttpHeaders();
-        httpHeaders.add("X-Rate-Limit-Limit", "5");
-        httpHeaders.add("X-Rate-Limit-Remaining", String.valueOf(remainingTokens));
-        httpHeaders.add("X-Rate-Limit-Reset", String.valueOf(resetSeconds));
-
-        ExceptionResponse response = new ExceptionResponse("TOO_MANY_REQUESTS", exception.getMessage(),
-                HttpStatus.TOO_MANY_REQUESTS.value(), LocalDateTime.now());
-        return new ResponseEntity<>(response, httpHeaders, HttpStatus.TOO_MANY_REQUESTS);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
